@@ -1,0 +1,46 @@
+# Stan PRZED zmianą 2026-12-15 (config_hash aead143d566284a0, włączona). Backup HA: 8bc00fe8
+id: '1783331326530'
+alias: Nawilżacz - sterowanie wg wilgotności
+description: Włącz poniżej 45%, wyłącz powyżej 55%; sprawdza stan po starcie HA, przeładowaniu i co 15 min
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.czujnik_temperatury_wilgotnosc_2
+    below: 45
+    for: '00:02:00'
+  - trigger: numeric_state
+    entity_id: sensor.czujnik_temperatury_wilgotnosc_2
+    above: 55
+    for: '00:02:00'
+  - trigger: homeassistant
+    event: start
+  - trigger: event
+    event_type: automation_reloaded
+  - trigger: time_pattern
+    minutes: /15
+conditions: []
+actions:
+  - choose:
+      - conditions:
+          - condition: numeric_state
+            entity_id: sensor.czujnik_temperatury_wilgotnosc_2
+            below: 45
+          - condition: state
+            entity_id: humidifier.nawilzacz_sypialnia
+            state: 'off'
+        sequence:
+          - action: humidifier.turn_on
+            target:
+              entity_id: humidifier.nawilzacz_sypialnia
+      - conditions:
+          - condition: numeric_state
+            entity_id: sensor.czujnik_temperatury_wilgotnosc_2
+            above: 55
+          - condition: state
+            entity_id: humidifier.nawilzacz_sypialnia
+            state: 'on'
+        sequence:
+          - action: humidifier.turn_off
+            target:
+              entity_id: humidifier.nawilzacz_sypialnia
+mode: single
+category: 01KWVDEXVH79BYW1DM7WH9Q0PH

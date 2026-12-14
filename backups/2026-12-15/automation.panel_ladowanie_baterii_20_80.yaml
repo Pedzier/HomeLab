@@ -1,0 +1,49 @@
+# Stan PRZED zmianą 2026-12-15 (config_hash 838d2a08f0734647, włączona). Backup HA: 8bc00fe8
+id: '1776429147968'
+alias: Gabinet - ekran Galaxy S22
+description: Ekran działa od 07:00 do 20:00, tylko gdy włącznik nadrzędny jest włączony.
+triggers:
+  - trigger: time
+    at: '07:00:00'
+  - trigger: time
+    at: '20:00:00'
+  - trigger: state
+    entity_id:
+      - switch.wlacznik_gabinet_right
+    to: null
+  - trigger: state
+    entity_id:
+      - switch.wlacznik_gabinet_right
+    from:
+      - unavailable
+      - unknown
+  - trigger: homeassistant
+    event: start
+conditions:
+  - condition: template
+    value_template: "{{ states('switch.galaxy_s22_ekran') in ['on', 'off'] }}"
+actions:
+  - choose:
+      - conditions:
+          - condition: state
+            entity_id: switch.wlacznik_dodatkowy
+            state: 'on'
+          - condition: time
+            after: '07:00:00'
+            before: '20:00:00'
+        sequence:
+          - condition: state
+            entity_id: switch.galaxy_s22_ekran
+            state: 'off'
+          - action: switch.turn_on
+            target:
+              entity_id: switch.galaxy_s22_ekran
+    default:
+      - condition: state
+        entity_id: switch.galaxy_s22_ekran
+        state: 'on'
+      - action: switch.turn_off
+        target:
+          entity_id: switch.galaxy_s22_ekran
+mode: restart
+category: 01M9D98ZS8F1R8PZSM23JJXBGF

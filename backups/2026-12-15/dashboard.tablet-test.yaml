@@ -1,0 +1,14 @@
+# tablet-test: zmieniana jest jedna wartość. Pełna konfiguracja sprzed zmiany jest w HA
+# (auto-backup edycji): dashboard.tablet-test.20261214_232529.yaml
+# Przywrócenie: ha_manage_backup(scope="edits", action="restore", backup_name=...)
+# Pełny backup HA: 8bc00fe8
+url_path: tablet-test
+config_hash: dbba15c599f880ff
+card_path: "['views'][5]['sections'][0]['cards'][3]"   # widok System
+card_before:
+  type: tile
+  entity: switch.gniazdko_telefon_socket
+  name: Ładowanie
+  icon: mdi:power-plug
+  grid_options:
+    columns: 6

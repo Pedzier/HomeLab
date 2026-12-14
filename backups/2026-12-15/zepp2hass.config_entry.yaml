@@ -1,0 +1,17 @@
+# Wpis integracji usunięty 2026-12-15. Backup HA sprzed usunięcia: 8bc00fe8
+entry_id: 01M4KP21NRH7RH03PD00TXNKT9
+domain: zepp2hass
+title: zepp_device
+unique_id: zepp_device
+source: user
+options:
+  base_url: ""
+custom_component:
+  version: "1.0.7"
+  repo: https://github.com/davidepalleschi/zepp2hass
+  status: pliki zostają w /config/custom_components/zepp2hass (nie usuwane)
+devices:
+  - b7f3329ae51010082dca3138a50d1a38
+  - 6aa971e0b7553c76fc4dacde8aa167e0
+area: mateusz
+entity_count: 54  # pełna lista: reports/2026-12-15-unavailable-entities.md, sekcja 2

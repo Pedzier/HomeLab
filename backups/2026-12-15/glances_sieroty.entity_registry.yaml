@@ -1,0 +1,18 @@
+# 12 encji usuniętych z rejestru 2026-12-15. Backup HA sprzed usunięcia: 8bc00fe8
+platform: glances
+config_entry_id: 01M45CMDW921ZWRRYMWHQR752R
+device_id: a465bf641b7f9ab14a0a1ad52d98bcae
+# unique_id = <config_entry_id>-<interfejs>-<rx|tx>
+entities:
+  - sensor.192_168_0_20_docker0_rx
+  - sensor.192_168_0_20_docker0_tx
+  - sensor.192_168_0_20_hassio_rx
+  - sensor.192_168_0_20_hassio_tx
+  - sensor.192_168_0_20_veth6944645_rx
+  - sensor.192_168_0_20_veth6944645_tx
+  - sensor.gabinet_192_168_0_20_vethef07ae0_rx
+  - sensor.gabinet_192_168_0_20_vethef07ae0_tx
+  - sensor.gabinet_192_168_0_20_veth81545eb_rx
+  - sensor.gabinet_192_168_0_20_veth81545eb_tx
+  - sensor.gabinet_192_168_0_20_veth2a7b080_rx
+  - sensor.gabinet_192_168_0_20_veth2a7b080_tx
