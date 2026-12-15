@@ -1,0 +1,31 @@
+# Stan sceny PRZED rundą 4 (2026-12-15), config_hash: 068e36f32d3bde0e (identyczny ze stanem po rundzie 2/3).
+# Rollback: ha_config_set_scene(scene_id="1772047518873", config=<ta konfiguracja>, force_replace=true)
+# lub ha_manage_backup(scope="edits", action="restore", backup_name=<auto-backup sceny z 2026-12-15 ~10:3x>).
+id: '1772047518873'
+name: Włącznie komputera
+icon: mdi:laptop
+entities:
+  select.wlacznik_gabinet_mode_switch:
+    options: [anti_flicker_mode, quick_mode]
+    icon: mdi:tune
+    friendly_name: Włącznik_Gabinet Mode switch
+    state: unknown
+  switch.wlacznik_gabinet_right:
+    friendly_name: Włącznik dodatkowy
+    state: 'off'
+  light.gabinet_wlacznik_gabinet_left:
+    supported_color_modes: [onoff]
+    color_mode: onoff
+    friendly_name: Włącznik główny
+    supported_features: 0
+    state: 'on'
+  switch.komputer_socket_1:
+    device_class: outlet
+    friendly_name: Zaislanie komputera
+    state: 'off'
+  switch.fingerbot_gabinet:
+    friendly_name: FingerBot_Gabinet
+    state: 'off'
+metadata:
+  switch.komputer_socket_1: {entity_only: true}
+  switch.fingerbot_gabinet: {entity_only: true}
