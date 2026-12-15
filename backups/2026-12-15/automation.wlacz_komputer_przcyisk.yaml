@@ -1,0 +1,55 @@
+# Stan PRZED rundą 5 (2026-12-15). config_hash: 932223881a4919e8, automatyzacja włączona (on)
+# Rollback: ha_config_set_automation(entity_id="automation.wlacz_komputer_przcyisk", config=<poniżej>, force_replace=true)
+id: '1772048773989'
+alias: Włącz komputer_przcyisk
+triggers:
+  - entity_id:
+      - switch.wlacznik_gabinet_right
+    to:
+      - 'on'
+    id: 'on'
+    trigger: state
+  - entity_id:
+      - switch.wlacznik_gabinet_right
+    to:
+      - 'off'
+    id: 'off'
+    trigger: state
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: 'on'
+        sequence:
+          - target:
+              entity_id: switch.komputer_socket_1
+            action: switch.turn_on
+            data: {}
+          - delay: '00:00:03'
+          - action: switch.turn_on
+            target:
+              entity_id: switch.fingerbot_gabinet
+            data: {}
+          - action: switch.turn_on
+            metadata: {}
+            target:
+              entity_id: switch.gabinet_galaxy_s22_ekran
+            data: {}
+      - conditions:
+          - condition: trigger
+            id: 'off'
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.fingerbot_gabinet
+            data: {}
+          - delay: '00:00:00.3'
+          - target:
+              entity_id: switch.komputer_socket_1
+            action: switch.turn_off
+          - action: switch.turn_off
+            metadata: {}
+            target:
+              entity_id: switch.gabinet_galaxy_s22_ekran
+            data: {}
+mode: restart
