@@ -1,0 +1,35 @@
+# Stan PRZED rundą 2 (2026-12-15). scene_id: 1772047518873, config_hash: 9b9b7a51d623c81d
+# Rollback: ha_config_set_scene(scene_id="1772047518873", config=<poniższa konfiguracja>, force_replace=true)
+id: '1772047518873'
+name: Włącznie komputera
+icon: mdi:laptop
+entities:
+  select.0x54ef441000bc3325_mode_switch:
+    options:
+      - anti_flicker_mode
+      - quick_mode
+    icon: mdi:tune
+    friendly_name: Włącznik_Gabinet Mode switch
+    state: unknown
+  switch.wlacznik_dodatkowy:
+    friendly_name: Włącznik dodatkowy
+    state: 'off'
+  light.wlacznik_gabinet_left:
+    supported_color_modes:
+      - onoff
+    color_mode: onoff
+    friendly_name: Włącznik główny
+    supported_features: 0
+    state: 'on'
+  switch.komputer_socket_1:
+    device_class: outlet
+    friendly_name: Zaislanie komputera
+    state: 'off'
+  switch.0xa4c138ead702c1d2:
+    friendly_name: FingerBot_Gabinet
+    state: 'off'
+metadata:
+  switch.komputer_socket_1:
+    entity_only: true
+  switch.0xa4c138ead702c1d2:
+    entity_only: true

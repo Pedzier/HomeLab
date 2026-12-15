@@ -1,0 +1,19 @@
+# tablet-test PRZED rundą 2 (2026-12-15), config_hash: 94b860354738cd66
+# Tylko zmieniane karty. Rollback: ha_config_set_dashboard(url_path="tablet-test", python_transform=...) lub
+# ha_manage_backup(scope="edits", action="restore", backup_name=<kopia z rundy 2, patrz raport>).
+
+# (a) ['views'][1]['cards'][0]['cards'][1]['elements'][3]  (picture-elements "Piętro")
+- type: state-icon
+  entity: binary_sensor.nawilzacz_sypialnia_water_tank
+  title: Zbiornik nawilżacza
+  style:
+    left: 27.8%
+    top: 82.5%
+    transform: translate(-50%,-50%)
+
+# (b) ['views'][3]['sections'][4]['cards'][3]
+- type: tile
+  entity: binary_sensor.nawilzacz_sypialnia_water_tank
+  name: Zbiornik nawilżacza (sypialnia)
+  grid_options:
+    columns: 12

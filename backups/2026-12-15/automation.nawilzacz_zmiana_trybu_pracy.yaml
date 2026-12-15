@@ -1,0 +1,44 @@
+# Stan PRZED rundą 2 (2026-12-15). config_hash: 9ebec1ad82002e24
+# Rollback: ha_config_set_automation(identifier="automation.nawilzacz_zmiana_trybu_pracy", config=<poniższa konfiguracja>)
+id: '1783331877808'
+alias: Nawilżacz - tryb pracy dzień/noc
+description: Silent 19-07, Auto 07-19; przy włączeniu i o zmianie pory, tylko gdy włączony
+triggers:
+  - trigger: humidifier.turned_on
+    target:
+      entity_id: humidifier.nawilzacz_sypialnia
+    options:
+      behavior: each
+  - trigger: time
+    at: '19:00:00'
+  - trigger: time
+    at: '07:00:00'
+conditions:
+  - condition: state
+    entity_id: humidifier.nawilzacz_sypialnia
+    state: 'on'
+actions:
+  - choose:
+      - conditions:
+          - condition: time
+            after: '19:00:00'
+            before: '07:00:00'
+        sequence:
+          - action: humidifier.set_mode
+            target:
+              entity_id: humidifier.nawilzacz_sypialnia
+            data:
+              mode: Silent
+      - conditions:
+          - condition: time
+            after: '07:00:00'
+            before: '19:00:00'
+        sequence:
+          - action: humidifier.set_mode
+            target:
+              entity_id: humidifier.nawilzacz_sypialnia
+            data:
+              mode: Auto
+mode: single
+category: 01KWVDEXVH79BYW1DM7WH9Q0PH
+# stan włączenia: enabled (entity automation.nawilzacz_zmiana_trybu_pracy)
