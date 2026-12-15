@@ -1,0 +1,22 @@
+# Stan PRZED trybem swiątecznym (2026-12-15). config_hash: 4c35cb215d0887ff, automatyzacja włączona (on)
+# Rollback: ha_config_set_automation(entity_id="automation.wlacz_oswietlenie_domu", config=<poniżej>, force_replace=true)
+id: '1794080690022'
+alias: Włącz oświetlenie domu
+description: ''
+triggers:
+  - trigger: sun.sunset
+    options:
+      offset:
+        days: 0
+        hours: 0
+        minutes: 0
+        seconds: 0
+conditions: []
+actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      area_id: podworko
+    data: {}
+mode: single
+category: 01M6VR4WJJ24P9CYECSSDHB5Y0

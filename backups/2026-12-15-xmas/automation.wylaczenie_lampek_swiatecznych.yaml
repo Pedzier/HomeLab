@@ -1,0 +1,16 @@
+# Stan PRZED trybem swiątecznym (2026-12-15). config_hash: 1268ae7e063c97aa, automatyzacja włączona (on)
+# Rollback: ha_config_set_automation(entity_id="automation.wylaczenie_lampek_swiatecznych", config=<poniżej>, force_replace=true)
+id: '1770240322749'
+alias: Wyłączenie lampek świątecznych
+description: ''
+triggers:
+  - trigger: time
+    at: '22:00:00'
+conditions: []
+actions:
+  - type: turn_off
+    device_id: 547eda1f14ee270007b20a93d28e44e6
+    entity_id: a43aa0ff22df0d6bef00c92975c0f446
+    domain: switch
+mode: single
+category: 01KGN8TFR8EK77DYMER84DMVZJ

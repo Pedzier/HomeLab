@@ -1,0 +1,18 @@
+# Stan PRZED trybem swiątecznym (2026-12-15). config_hash: ab42e825eed8221e, automatyzacja włączona (on)
+# Rollback: ha_config_set_automation(entity_id="automation.zpalenie_lamek_swiatecznych", config=<poniżej>, force_replace=true)
+id: '1770240206756'
+alias: Zpalenie lamek świątecznych
+description: ''
+triggers:
+  - trigger: sun
+    event: sunset
+    offset: '1'
+conditions: []
+actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.lampki_zewnetrzne_socket_1
+    data: {}
+mode: single
+category: 01KGN8TFR8EK77DYMER84DMVZJ
