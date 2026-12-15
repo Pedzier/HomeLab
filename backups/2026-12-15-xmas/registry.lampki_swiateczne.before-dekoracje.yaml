@@ -1,0 +1,16 @@
+# Stan rejestrów PRZED utworzeniem obszaru „Dekoracje” (2026-12-15).
+# Rollback: ha_set_device(device_id="547eda1f14ee270007b20a93d28e44e6", area_id="podworko"); potem usunięcie obszaru „dekoracje” (wymaga zgody Mateusza);
+#           automatyzację włączyć: ha_config_set_automation(entity_id="automation.zpalenie_lamek_swiatecznych", enabled=True)
+device:
+  id: 547eda1f14ee270007b20a93d28e44e6
+  name: Lampki zewnętrzne (Tuya, 00176627)
+  area_id: podworko
+entities:   # wszystkie area_id: null (dziedziczą z urządzenia)
+  - {entity_id: light.podworko_lampki_zewnetrzne_socket, area_id: null, platform: switch_as_x}
+  - {entity_id: switch.lampki_zewnetrzne_socket_1, area_id: null, hidden_by: integration}
+  - {entity_id: select.lampki_zewnetrzne_power_on_behavior, area_id: null}
+  - {entity_id: select.lampki_zewnetrzne_indicator_light_mode, area_id: null}
+  - {entity_id: switch.lampki_zewnetrzne_blokada_dziecieca, area_id: null}
+areas_before:
+  podworko: {floor_id: podworko, name: Podwórko}
+automation.zpalenie_lamek_swiatecznych: {state: "on", config_hash: 108add093588761b}
