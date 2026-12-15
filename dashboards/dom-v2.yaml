@@ -93,21 +93,21 @@ views:
             card_type: "button"
             button_type: "name"
             icon: "mdi:alert-circle"
-            name: "Niedostępne encje: {{ states | selectattr('state','eq','unavailable') | list | count }}"
+            name: "{%- set running = is_state('sensor.dishwasher_operation_state','run') -%}{%- set ns = namespace(l=[], skip=0) -%}{%- for s in states | selectattr('state','eq','unavailable') -%}{%- set c = config_entry_id(s.entity_id) -%}{%- set d = config_entry_attr(c,'domain') if c else s.domain -%}{%- if s.domain in ['button','update','event'] or is_hidden_entity(s.entity_id) or d in ['mobile_app','androidtv_remote','cloud'] or (d == 'home_connect' and (not running or s.domain == 'switch')) -%}{%- set ns.skip = ns.skip + 1 -%}{%- else -%}{%- set ns.l = ns.l + [(s.name, d)] -%}{%- endif -%}{%- endfor -%}Niedostępne encje: {{ ns.l | count }}"
             tap_action:
               action: "navigate"
-              navigation_path: "/dom-v2/system"
+              navigation_path: "#niedostepne"
             hold_action:
               action: "none"
             button_action:
               tap_action:
                 action: "navigate"
-                navigation_path: "/dom-v2/system"
+                navigation_path: "#niedostepne"
               hold_action:
                 action: "none"
             visibility:
               - condition: "template"
-                value_template: "{{ states | selectattr('state','eq','unavailable') | list | count > 0 }}"
+                value_template: "{%- set running = is_state('sensor.dishwasher_operation_state','run') -%}{%- set ns = namespace(l=[], skip=0) -%}{%- for s in states | selectattr('state','eq','unavailable') -%}{%- set c = config_entry_id(s.entity_id) -%}{%- set d = config_entry_attr(c,'domain') if c else s.domain -%}{%- if s.domain in ['button','update','event'] or is_hidden_entity(s.entity_id) or d in ['mobile_app','androidtv_remote','cloud'] or (d == 'home_connect' and (not running or s.domain == 'switch')) -%}{%- set ns.skip = ns.skip + 1 -%}{%- else -%}{%- set ns.l = ns.l + [(s.name, d)] -%}{%- endif -%}{%- endfor -%}{{ ns.l | count > 0 }}"
             grid_options:
               columns: 12
           - type: "custom:bubble-card"
@@ -157,7 +157,7 @@ views:
           - condition: "or"
             conditions:
               - condition: "template"
-                value_template: "{{ states | selectattr('state','eq','unavailable') | list | count > 0 }}"
+                value_template: "{%- set running = is_state('sensor.dishwasher_operation_state','run') -%}{%- set ns = namespace(l=[], skip=0) -%}{%- for s in states | selectattr('state','eq','unavailable') -%}{%- set c = config_entry_id(s.entity_id) -%}{%- set d = config_entry_attr(c,'domain') if c else s.domain -%}{%- if s.domain in ['button','update','event'] or is_hidden_entity(s.entity_id) or d in ['mobile_app','androidtv_remote','cloud'] or (d == 'home_connect' and (not running or s.domain == 'switch')) -%}{%- set ns.skip = ns.skip + 1 -%}{%- else -%}{%- set ns.l = ns.l + [(s.name, d)] -%}{%- endif -%}{%- endfor -%}{{ ns.l | count > 0 }}"
               - condition: "template"
                 value_template: "{{ states.update | selectattr('state','eq','on') | list | count > 0 }}"
               - condition: "template"
@@ -724,6 +724,14 @@ views:
                 entity: "light.podworko_lampki_zewnetrzne_socket"
                 name: "Lampki świąteczne"
                 icon: "mdi:lightbulb"
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#niedostepne"
+            name: "Niedostępne encje"
+            icon: "mdi:alert-circle"
+            cards:
+              - type: "markdown"
+                content: "{%- set running = is_state('sensor.dishwasher_operation_state','run') -%}{%- set ns = namespace(l=[], skip=0) -%}{%- for s in states | selectattr('state','eq','unavailable') -%}{%- set c = config_entry_id(s.entity_id) -%}{%- set d = config_entry_attr(c,'domain') if c else s.domain -%}{%- if s.domain in ['button','update','event'] or is_hidden_entity(s.entity_id) or d in ['mobile_app','androidtv_remote','cloud'] or (d == 'home_connect' and (not running or s.domain == 'switch')) -%}{%- set ns.skip = ns.skip + 1 -%}{%- else -%}{%- set ns.l = ns.l + [(s.name, d)] -%}{%- endif -%}{%- endfor -%}{% if ns.l %}**Do sprawdzenia: {{ ns.l | count }}**\n\n{% for name, d in ns.l | sort %}- {{ name }} (`{{ d }}`)\n{% endfor %}{% else %}Brak niedostępnych encji wymagających uwagi.{% endif %}\n\nPominięte jako oczekiwane: {{ ns.skip }}."
           - type: "custom:bubble-card"
             card_type: "horizontal-buttons-stack"
             auto_order: false

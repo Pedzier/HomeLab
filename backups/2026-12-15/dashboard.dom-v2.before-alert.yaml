@@ -1,0 +1,1703 @@
+# Dashboard Dom v2 (url_path: dom-v2). Wygenerowany 2026-12-15. Tytuł: Dom v2, ikona: mdi:home-variant, sidebar: tak, admin only: nie.
+# Rollback: ha_config_delete_dashboard(url_path="dom-v2") — usuwa tylko ten nowy dashboard.
+views:
+  - type: "sections"
+    title: "Dom"
+    path: "dom"
+    icon: "mdi:home"
+    max_columns: 4
+    dense_section_placement: true
+    sections:
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Status"
+            icon: "mdi:home-heart"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "person.mateusz"
+            name: "Mateusz"
+            icon: "mdi:account"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/monitoring"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/monitoring"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "person.agata"
+            name: "Agata"
+            icon: "mdi:account"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/monitoring"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/monitoring"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "weather.imgw_prognoza_wola_zelechowska"
+            name: "IMGW Wola Żelechowska"
+            icon: "mdi:weather-partly-cloudy"
+            state_content:
+              - "state"
+              - "temperature"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/monitoring"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/monitoring"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "switch"
+            entity: "input_boolean.tryb_swiateczny"
+            name: "Tryb świąteczny"
+            icon: "mdi:pine-tree"
+            grid_options:
+              columns: 6
+        column_span: 2
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Alerty"
+            icon: "mdi:alert"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            icon: "mdi:alert-circle"
+            name: "Niedostępne encje: {{ states | selectattr('state','eq','unavailable') | list | count }}"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/system"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/system"
+              hold_action:
+                action: "none"
+            visibility:
+              - condition: "template"
+                value_template: "{{ states | selectattr('state','eq','unavailable') | list | count > 0 }}"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            icon: "mdi:update"
+            name: "Dostępne aktualizacje: {{ states.update | selectattr('state','eq','on') | list | count }}"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/system"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/system"
+              hold_action:
+                action: "none"
+            visibility:
+              - condition: "template"
+                value_template: "{{ states.update | selectattr('state','eq','on') | list | count > 0 }}"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.ostrzezenia_meteo_garwolinski_zdarzenie_meteorologiczne"
+            name: "Ostrzeżenie pogodowe"
+            icon: "mdi:weather-lightning"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/monitoring"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/monitoring"
+              hold_action:
+                action: "none"
+            visibility:
+              - condition: "template"
+                value_template: "{{ states('sensor.ostrzezenia_meteo_garwolinski_aktywne_ostrzezenia_pogodowe') | int(0) > 0 }}"
+            grid_options:
+              columns: 12
+        visibility:
+          - condition: "or"
+            conditions:
+              - condition: "template"
+                value_template: "{{ states | selectattr('state','eq','unavailable') | list | count > 0 }}"
+              - condition: "template"
+                value_template: "{{ states.update | selectattr('state','eq','on') | list | count > 0 }}"
+              - condition: "template"
+                value_template: "{{ states('sensor.ostrzezenia_meteo_garwolinski_aktywne_ostrzezenia_pogodowe') | int(0) > 0 }}"
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Sceny"
+            icon: "mdi:palette"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "switch"
+            entity: "scene.wlacznie_komputera"
+            name: "Wyłącz komputer"
+            icon: "mdi:laptop-off"
+            grid_options:
+              columns: 12
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Pokoje"
+            icon: "mdi:floor-plan"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Salon"
+            icon: "mdi:sofa"
+            sub_button:
+              main:
+                - entity: "sensor.salon_czujnik_temperatury_temperatura"
+                  icon: "mdi:thermometer"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+                - entity: "sensor.salon_czujnik_temperatury_wilgotnosc"
+                  icon: "mdi:water-percent"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('salon')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('salon')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "#salon"
+            tap_action:
+              action: "navigate"
+              navigation_path: "#salon"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "#salon"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Kuchnia"
+            icon: "mdi:stove"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('kuchnia')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('kuchnia')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "#kuchnia"
+            tap_action:
+              action: "navigate"
+              navigation_path: "#kuchnia"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "#kuchnia"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Gabinet"
+            icon: "mdi:chair-rolling"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('gabinet')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('gabinet')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "#gabinet"
+            tap_action:
+              action: "navigate"
+              navigation_path: "#gabinet"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "#gabinet"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Schody"
+            icon: "mdi:stairs"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('schody')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('schody')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "#schody"
+            tap_action:
+              action: "navigate"
+              navigation_path: "#schody"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "#schody"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Ganek"
+            icon: "mdi:door"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('ganek')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('ganek')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "#ganek"
+            tap_action:
+              action: "navigate"
+              navigation_path: "#ganek"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "#ganek"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Sypialnia"
+            icon: "mdi:bed"
+            sub_button:
+              main:
+                - entity: "sensor.czujnik_temperatury_temperatura_2"
+                  icon: "mdi:thermometer"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+                - entity: "sensor.czujnik_temperatury_wilgotnosc_2"
+                  icon: "mdi:water-percent"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+                - entity: "climate.7cb8e6180cbf"
+                  icon: "mdi:air-conditioner"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+            tap_action:
+              action: "navigate"
+              navigation_path: "#sypialnia"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "#sypialnia"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Garderoba"
+            icon: "mdi:hanger"
+            sub_button:
+              main:
+                - entity: "climate.7cb8e61803b2"
+                  icon: "mdi:air-conditioner"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+            tap_action:
+              action: "navigate"
+              navigation_path: "#garderoba"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "#garderoba"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Podwórko"
+            icon: "mdi:tree"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('podworko') + area_entities('dekoracje')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('podworko') + area_entities('dekoracje')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "#podworko"
+            tap_action:
+              action: "navigate"
+              navigation_path: "#podworko"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "#podworko"
+              hold_action:
+                action: "none"
+            grid_options:
+              columns: 6
+        column_span: 2
+      - type: "grid"
+        cards:
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#salon"
+            name: "Salon"
+            icon: "mdi:sofa"
+            cards:
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Światła"
+                icon: "mdi:lightbulb-group"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.salon_wlacznik_salon_korytarz_right"
+                name: "Salon"
+                icon: "mdi:lightbulb"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.salon_wlacznik_salon_korytarz_left"
+                name: "Korytarz"
+                icon: "mdi:lightbulb"
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Klimat"
+                icon: "mdi:thermometer"
+              - type: "custom:bubble-card"
+                card_type: "climate"
+                entity: "climate.c03937a1b9e0"
+                name: "Klimatyzacja"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.salon_czujnik_temperatury_temperatura"
+                name: "Temperatura"
+                icon: "mdi:thermometer"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.salon_czujnik_temperatury_wilgotnosc"
+                name: "Wilgotność"
+                icon: "mdi:water-percent"
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Media"
+                icon: "mdi:television"
+              - type: "custom:bubble-card"
+                card_type: "media-player"
+                entity: "media_player.playstation_5"
+                name: "PlayStation 5"
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#kuchnia"
+            name: "Kuchnia"
+            icon: "mdi:stove"
+            cards:
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Światła"
+                icon: "mdi:lightbulb-group"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.kuchnia_wlacznik_swiatla_kuchnia_left"
+                name: "Nad kuchenką"
+                icon: "mdi:lightbulb"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.kuchnia_wlacznik_swiatla_kuchnia_right"
+                name: "Przy oknie"
+                icon: "mdi:lightbulb"
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Zmywarka"
+                icon: "mdi:dishwasher"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.dishwasher_operation_state"
+                name: "Stan zmywarki"
+                icon: "mdi:dishwasher"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.dishwasher_door"
+                name: "Drzwi zmywarki"
+                icon: "mdi:door"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "switch.dishwasher_power"
+                name: "Zasilanie zmywarki"
+                icon: "mdi:power"
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#gabinet"
+            name: "Gabinet"
+            icon: "mdi:chair-rolling"
+            cards:
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Światła"
+                icon: "mdi:lightbulb-group"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.gabinet_wlacznik_gabinet_left"
+                name: "Włącznik główny"
+                icon: "mdi:lightbulb"
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Klimat"
+                icon: "mdi:thermometer"
+              - type: "custom:bubble-card"
+                card_type: "climate"
+                entity: "climate.7cb8e61803eb"
+                name: "Klimatyzacja"
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Komputer"
+                icon: "mdi:desktop-tower"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "switch.komputer_socket_1"
+                name: "Gniazdko komputera"
+                icon: "mdi:power-socket-eu"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "switch.wlacznik_gabinet_right"
+                name: "Włącznik zasilania komputera"
+                icon: "mdi:power"
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Drukarka"
+                icon: "mdi:printer"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.gabinet_dcp_l3560cdw_status_drukarki"
+                name: "Drukarka"
+                icon: "mdi:printer"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.dcp_l3560cdw_pozostaly_czarny_toner"
+                name: "Toner czarny"
+                icon: "mdi:water"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.dcp_l3560cdw_pozostaly_toner_cyjan"
+                name: "Toner cyjan"
+                icon: "mdi:water"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.dcp_l3560cdw_pozostaly_toner_magenta"
+                name: "Toner magenta"
+                icon: "mdi:water"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.dcp_l3560cdw_pozostaly_zolty_toner"
+                name: "Toner żółty"
+                icon: "mdi:water"
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#schody"
+            name: "Schody"
+            icon: "mdi:stairs"
+            cards:
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Światła"
+                icon: "mdi:lightbulb-group"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.schody"
+                name: "Schody"
+                icon: "mdi:lightbulb"
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#ganek"
+            name: "Ganek"
+            icon: "mdi:door"
+            cards:
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Światła"
+                icon: "mdi:lightbulb-group"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.ganek_ganek_left"
+                name: "Światło ganek"
+                icon: "mdi:lightbulb"
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#sypialnia"
+            name: "Sypialnia"
+            icon: "mdi:bed"
+            cards:
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Klimat"
+                icon: "mdi:thermometer"
+              - type: "custom:bubble-card"
+                card_type: "climate"
+                entity: "climate.7cb8e6180cbf"
+                name: "Klimatyzacja"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.czujnik_temperatury_temperatura_2"
+                name: "Temperatura"
+                icon: "mdi:thermometer"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "sensor.czujnik_temperatury_wilgotnosc_2"
+                name: "Wilgotność"
+                icon: "mdi:water-percent"
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Nawilżacz"
+                icon: "mdi:air-humidifier"
+              - type: "custom:bubble-card"
+                card_type: "climate"
+                entity: "humidifier.zhimi_de_461108550_cb1"
+                name: "Nawilżacz"
+              - type: "custom:bubble-card"
+                card_type: "select"
+                entity: "select.zhimi_de_461108550_cb1_fan_level_p_2_2"
+                name: "Tryb wentylatora"
+                icon: "mdi:fan"
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#garderoba"
+            name: "Garderoba"
+            icon: "mdi:hanger"
+            cards:
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Klimat"
+                icon: "mdi:thermometer"
+              - type: "custom:bubble-card"
+                card_type: "climate"
+                entity: "climate.7cb8e61803b2"
+                name: "Klimatyzacja"
+          - type: "custom:bubble-card"
+            card_type: "pop-up"
+            hash: "#podworko"
+            name: "Podwórko"
+            icon: "mdi:tree"
+            cards:
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Brama"
+                icon: "mdi:gate"
+              - type: "custom:bubble-card"
+                card_type: "cover"
+                entity: "cover.podworko_gate_stan_bramy"
+                name: "Brama"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "state"
+                entity: "binary_sensor.podworko_gate_hub_online"
+                name: "Hub bramy"
+                icon: "mdi:router-wireless"
+              - type: "custom:bubble-card"
+                card_type: "separator"
+                name: "Światła"
+                icon: "mdi:lightbulb-group"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.schody_schody_right"
+                name: "Oświetlenie domu"
+                icon: "mdi:lightbulb"
+              - type: "custom:bubble-card"
+                card_type: "button"
+                button_type: "switch"
+                entity: "light.podworko_lampki_zewnetrzne_socket"
+                name: "Lampki świąteczne"
+                icon: "mdi:lightbulb"
+          - type: "custom:bubble-card"
+            card_type: "horizontal-buttons-stack"
+            auto_order: false
+            highlight_current_view: true
+            "1_name": "Dom"
+            "1_icon": "mdi:home"
+            "1_link": "/dom-v2/dom"
+            "2_name": "Pokoje"
+            "2_icon": "mdi:door-open"
+            "2_link": "/dom-v2/pokoje"
+            "3_name": "Klimat"
+            "3_icon": "mdi:thermostat"
+            "3_link": "/dom-v2/klimat"
+            "4_name": "Monitoring"
+            "4_icon": "mdi:monitor-eye"
+            "4_link": "/dom-v2/monitoring"
+            "5_name": "System"
+            "5_icon": "mdi:server"
+            "5_link": "/dom-v2/system"
+  - type: "sections"
+    title: "Pokoje"
+    path: "pokoje"
+    icon: "mdi:door-open"
+    max_columns: 4
+    dense_section_placement: true
+    sections:
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Parter"
+            icon: "mdi:home-floor-0"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Salon"
+            icon: "mdi:sofa"
+            sub_button:
+              main:
+                - entity: "sensor.salon_czujnik_temperatury_temperatura"
+                  icon: "mdi:thermometer"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+                - entity: "sensor.salon_czujnik_temperatury_wilgotnosc"
+                  icon: "mdi:water-percent"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('salon')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('salon')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "/dom-v2/dom#salon"
+              bottom:
+                - entity: "light.salon_wlacznik_salon_korytarz_right"
+                  name: "Salon"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+                - entity: "light.salon_wlacznik_salon_korytarz_left"
+                  name: "Korytarz"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/dom#salon"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/dom#salon"
+              hold_action:
+                action: "none"
+            card_layout: "large"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Kuchnia"
+            icon: "mdi:stove"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('kuchnia')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('kuchnia')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "/dom-v2/dom#kuchnia"
+              bottom:
+                - entity: "light.kuchnia_wlacznik_swiatla_kuchnia_left"
+                  name: "Nad kuchenką"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+                - entity: "light.kuchnia_wlacznik_swiatla_kuchnia_right"
+                  name: "Przy oknie"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/dom#kuchnia"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/dom#kuchnia"
+              hold_action:
+                action: "none"
+            card_layout: "large"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Gabinet"
+            icon: "mdi:chair-rolling"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('gabinet')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('gabinet')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "/dom-v2/dom#gabinet"
+              bottom:
+                - entity: "light.gabinet_wlacznik_gabinet_left"
+                  name: "Włącznik główny"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/dom#gabinet"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/dom#gabinet"
+              hold_action:
+                action: "none"
+            card_layout: "large"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Schody"
+            icon: "mdi:stairs"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('schody')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('schody')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "/dom-v2/dom#schody"
+              bottom:
+                - entity: "light.schody"
+                  name: "Schody"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/dom#schody"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/dom#schody"
+              hold_action:
+                action: "none"
+            card_layout: "large"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Ganek"
+            icon: "mdi:door"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('ganek')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('ganek')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "/dom-v2/dom#ganek"
+              bottom:
+                - entity: "light.ganek_ganek_left"
+                  name: "Światło ganek"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/dom#ganek"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/dom#ganek"
+              hold_action:
+                action: "none"
+            card_layout: "large"
+            grid_options:
+              columns: 12
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Piętro"
+            icon: "mdi:home-floor-1"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Sypialnia"
+            icon: "mdi:bed"
+            sub_button:
+              main:
+                - entity: "sensor.czujnik_temperatury_temperatura_2"
+                  icon: "mdi:thermometer"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+                - entity: "sensor.czujnik_temperatury_wilgotnosc_2"
+                  icon: "mdi:water-percent"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+                - entity: "climate.7cb8e6180cbf"
+                  icon: "mdi:air-conditioner"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+              bottom:
+                - entity: "climate.7cb8e6180cbf"
+                  name: "Klimatyzacja"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "more-info"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/dom#sypialnia"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/dom#sypialnia"
+              hold_action:
+                action: "none"
+            card_layout: "large"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Garderoba"
+            icon: "mdi:hanger"
+            sub_button:
+              main:
+                - entity: "climate.7cb8e61803b2"
+                  icon: "mdi:air-conditioner"
+                  show_name: false
+                  show_state: true
+                  show_background: false
+                  tap_action:
+                    action: "more-info"
+              bottom:
+                - entity: "climate.7cb8e61803b2"
+                  name: "Klimatyzacja"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "more-info"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/dom#garderoba"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/dom#garderoba"
+              hold_action:
+                action: "none"
+            card_layout: "large"
+            grid_options:
+              columns: 12
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Podwórko"
+            icon: "mdi:tree"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "name"
+            name: "Podwórko"
+            icon: "mdi:tree"
+            sub_button:
+              main:
+                - icon: "{{ 'mdi:lightbulb-on' if ((area_entities('podworko') + area_entities('dekoracje')) | select('match','light[.]') | select('is_state','on') | list | count) > 0 else 'mdi:lightbulb-outline' }}"
+                  name: "{{ (area_entities('podworko') + area_entities('dekoracje')) | select('match','light[.]') | select('is_state','on') | list | count }}"
+                  show_name: true
+                  show_icon: true
+                  show_background: false
+                  tap_action:
+                    action: "navigate"
+                    navigation_path: "/dom-v2/dom#podworko"
+              bottom:
+                - entity: "light.schody_schody_right"
+                  name: "Oświetlenie domu"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+                - entity: "light.podworko_lampki_zewnetrzne_socket"
+                  name: "Lampki świąteczne"
+                  show_name: true
+                  show_icon: true
+                  tap_action:
+                    action: "toggle"
+            tap_action:
+              action: "navigate"
+              navigation_path: "/dom-v2/dom#podworko"
+            hold_action:
+              action: "none"
+            button_action:
+              tap_action:
+                action: "navigate"
+                navigation_path: "/dom-v2/dom#podworko"
+              hold_action:
+                action: "none"
+            card_layout: "large"
+            grid_options:
+              columns: 12
+      - type: "grid"
+        cards:
+          - type: "custom:bubble-card"
+            card_type: "horizontal-buttons-stack"
+            auto_order: false
+            highlight_current_view: true
+            "1_name": "Dom"
+            "1_icon": "mdi:home"
+            "1_link": "/dom-v2/dom"
+            "2_name": "Pokoje"
+            "2_icon": "mdi:door-open"
+            "2_link": "/dom-v2/pokoje"
+            "3_name": "Klimat"
+            "3_icon": "mdi:thermostat"
+            "3_link": "/dom-v2/klimat"
+            "4_name": "Monitoring"
+            "4_icon": "mdi:monitor-eye"
+            "4_link": "/dom-v2/monitoring"
+            "5_name": "System"
+            "5_icon": "mdi:server"
+            "5_link": "/dom-v2/system"
+  - type: "sections"
+    title: "Klimat"
+    path: "klimat"
+    icon: "mdi:thermostat"
+    max_columns: 4
+    dense_section_placement: true
+    sections:
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Nawilżacz"
+            icon: "mdi:air-humidifier"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "climate"
+            entity: "humidifier.zhimi_de_461108550_cb1"
+            name: "Nawilżacz"
+          - type: "custom:bubble-card"
+            card_type: "select"
+            entity: "select.zhimi_de_461108550_cb1_fan_level_p_2_2"
+            name: "Tryb wentylatora"
+            icon: "mdi:fan"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.zhimi_de_461108550_cb1_water_level_p_2_3"
+            name: "Poziom wody (odczyt surowy)"
+            icon: "mdi:water"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.zhimi_de_461108550_cb1_temperature_p_3_2"
+            name: "Temperatura przy nawilżaczu"
+            icon: "mdi:thermometer"
+            grid_options:
+              columns: 6
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Oczyszczacz"
+            icon: "mdi:air-purifier"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "switch"
+            entity: "fan.air_purifier"
+            name: "Oczyszczacz"
+            icon: "mdi:air-purifier"
+            state_content:
+              - "state"
+              - "percentage"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.air_purifier_pm2_5"
+            name: "PM2.5"
+            icon: "mdi:blur"
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Temperatury i wilgotność"
+            icon: "mdi:thermometer-water"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.salon_czujnik_temperatury_temperatura"
+            name: "Salon – temperatura"
+            icon: "mdi:thermometer"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.salon_czujnik_temperatury_wilgotnosc"
+            name: "Salon – wilgotność"
+            icon: "mdi:water-percent"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.czujnik_temperatury_temperatura_2"
+            name: "Sypialnia – temperatura"
+            icon: "mdi:thermometer"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.czujnik_temperatury_wilgotnosc_2"
+            name: "Sypialnia – wilgotność"
+            icon: "mdi:water-percent"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "climate.7cb8e61803eb"
+            name: "Gabinet – temperatura"
+            icon: "mdi:thermometer"
+            state_content: "{{ state_attr(entity, 'current_temperature') }} °C"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "climate.7cb8e61803b2"
+            name: "Garderoba – temperatura"
+            icon: "mdi:thermometer"
+            state_content: "{{ state_attr(entity, 'current_temperature') }} °C"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.jarczew_temperatura_powietrza"
+            name: "Na zewnątrz – temperatura"
+            icon: "mdi:thermometer"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.jarczew_wilgotnosc"
+            name: "Na zewnątrz – wilgotność"
+            icon: "mdi:water-percent"
+            grid_options:
+              columns: 6
+        column_span: 2
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Wykresy 24 h"
+            icon: "mdi:chart-line"
+            heading_style: "title"
+          - type: "history-graph"
+            hours_to_show: 24
+            title: "Temperatura"
+            entities:
+              - entity: "sensor.salon_czujnik_temperatury_temperatura"
+                name: "Salon"
+              - entity: "sensor.czujnik_temperatury_temperatura_2"
+                name: "Sypialnia"
+              - entity: "sensor.jarczew_temperatura_powietrza"
+                name: "Na zewnątrz"
+            grid_options:
+              columns: "full"
+              rows: 5
+          - type: "history-graph"
+            hours_to_show: 24
+            title: "Wilgotność"
+            entities:
+              - entity: "sensor.salon_czujnik_temperatury_wilgotnosc"
+                name: "Salon"
+              - entity: "sensor.czujnik_temperatury_wilgotnosc_2"
+                name: "Sypialnia"
+              - entity: "sensor.jarczew_wilgotnosc"
+                name: "Na zewnątrz"
+            grid_options:
+              columns: "full"
+              rows: 5
+        column_span: 2
+      - type: "grid"
+        cards:
+          - type: "custom:bubble-card"
+            card_type: "horizontal-buttons-stack"
+            auto_order: false
+            highlight_current_view: true
+            "1_name": "Dom"
+            "1_icon": "mdi:home"
+            "1_link": "/dom-v2/dom"
+            "2_name": "Pokoje"
+            "2_icon": "mdi:door-open"
+            "2_link": "/dom-v2/pokoje"
+            "3_name": "Klimat"
+            "3_icon": "mdi:thermostat"
+            "3_link": "/dom-v2/klimat"
+            "4_name": "Monitoring"
+            "4_icon": "mdi:monitor-eye"
+            "4_link": "/dom-v2/monitoring"
+            "5_name": "System"
+            "5_icon": "mdi:server"
+            "5_link": "/dom-v2/system"
+  - type: "sections"
+    title: "Monitoring"
+    path: "monitoring"
+    icon: "mdi:monitor-eye"
+    max_columns: 4
+    dense_section_placement: true
+    sections:
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Pogoda IMGW"
+            icon: "mdi:weather-partly-cloudy"
+            heading_style: "title"
+          - type: "weather-forecast"
+            entity: "weather.imgw_prognoza_wola_zelechowska"
+            forecast_type: "daily"
+            show_current: true
+            show_forecast: true
+            grid_options:
+              columns: "full"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.jarczew_temperatura_powietrza"
+            name: "Jarczew – temperatura"
+            icon: "mdi:thermometer"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.jarczew_srednia_predkosc_wiatru"
+            name: "Jarczew – wiatr"
+            icon: "mdi:weather-windy"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.jarczew_opad"
+            name: "Jarczew – opad"
+            icon: "mdi:weather-rainy"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.ostrzezenia_meteo_garwolinski_aktywne_ostrzezenia_pogodowe"
+            name: "Ostrzeżenia meteo (powiat)"
+            icon: "mdi:alert-outline"
+            grid_options:
+              columns: 6
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Radar IMGW"
+            icon: "mdi:radar"
+            heading_style: "title"
+          - type: "picture-entity"
+            entity: "camera.imgw_radar_wola_zelechowska_opady_sri"
+            name: "Opady (SRI)"
+            camera_view: "auto"
+            show_state: false
+            grid_options:
+              columns: "full"
+          - type: "picture-entity"
+            entity: "camera.imgw_radar_wola_zelechowska_odbiciowosc_cmax"
+            name: "Odbiciowość (CMAX)"
+            camera_view: "auto"
+            show_state: false
+            grid_options:
+              columns: "full"
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Obecność"
+            icon: "mdi:account-group"
+            heading_style: "title"
+          - type: "map"
+            entities:
+              - entity: "person.mateusz"
+              - entity: "person.agata"
+            hours_to_show: 24
+            default_zoom: 13
+            grid_options:
+              columns: "full"
+              rows: 7
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Kamery"
+            icon: "mdi:cctv"
+            heading_style: "title"
+          - type: "markdown"
+            content: "**Brak kamer monitoringu w HA.**\n\nGdy kamery zostaną dodane, pojawią się tutaj."
+            grid_options:
+              columns: "full"
+      - type: "grid"
+        cards:
+          - type: "custom:bubble-card"
+            card_type: "horizontal-buttons-stack"
+            auto_order: false
+            highlight_current_view: true
+            "1_name": "Dom"
+            "1_icon": "mdi:home"
+            "1_link": "/dom-v2/dom"
+            "2_name": "Pokoje"
+            "2_icon": "mdi:door-open"
+            "2_link": "/dom-v2/pokoje"
+            "3_name": "Klimat"
+            "3_icon": "mdi:thermostat"
+            "3_link": "/dom-v2/klimat"
+            "4_name": "Monitoring"
+            "4_icon": "mdi:monitor-eye"
+            "4_link": "/dom-v2/monitoring"
+            "5_name": "System"
+            "5_icon": "mdi:server"
+            "5_link": "/dom-v2/system"
+  - type: "sections"
+    title: "System"
+    path: "system"
+    icon: "mdi:server"
+    max_columns: 4
+    dense_section_placement: true
+    sections:
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Proxmox (host 192.168.0.20)"
+            icon: "mdi:server"
+            heading_style: "title"
+          - type: "gauge"
+            entity: "sensor.192_168_0_20_cpu_usage"
+            name: "CPU"
+            min: 0
+            max: 100
+            severity:
+              green: 0
+              yellow: 75
+              red: 90
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: "gauge"
+            entity: "sensor.192_168_0_20_memory_usage"
+            name: "RAM"
+            min: 0
+            max: 100
+            severity:
+              green: 0
+              yellow: 75
+              red: 90
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: "gauge"
+            entity: "sensor.192_168_0_20_disk_usage"
+            name: "Dysk /"
+            min: 0
+            max: 100
+            severity:
+              green: 0
+              yellow: 75
+              red: 90
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: "gauge"
+            entity: "sensor.192_168_0_20_mnt_nas_media_disk_usage"
+            name: "Dysk NAS media"
+            min: 0
+            max: 100
+            severity:
+              green: 0
+              yellow: 75
+              red: 90
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.192_168_0_20_package_id_0_temperature"
+            name: "Temperatura CPU"
+            icon: "mdi:thermometer"
+            grid_options:
+              columns: 12
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Serwery i kontenery"
+            icon: "mdi:docker"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.pve_status"
+            name: "pve"
+            icon: "mdi:server-network"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.haos_18_2_status"
+            name: "HAOS"
+            icon: "mdi:server-network"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.adguard_status"
+            name: "AdGuard"
+            icon: "mdi:server-network"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.ai_services_status"
+            name: "ai-services"
+            icon: "mdi:server-network"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.reverse_proxy_status"
+            name: "reverse-proxy"
+            icon: "mdi:server-network"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.media_status"
+            name: "media"
+            icon: "mdi:server-network"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.openmediavault_status"
+            name: "openmediavault"
+            icon: "mdi:server-network"
+            grid_options:
+              columns: 6
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "AdGuard"
+            icon: "mdi:shield-check"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "switch"
+            entity: "switch.adguard_home_ochrona"
+            name: "Ochrona DNS"
+            icon: "mdi:shield-check"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.adguard_home_zapytania_dns"
+            name: "Zapytania DNS"
+            icon: "mdi:dns"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.adguard_home_zablokowane_zapytania_dns"
+            name: "Zablokowane"
+            icon: "mdi:shield-off"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.adguard_home_wspolczynnik_zablokowanych_zapytan_dns"
+            name: "Współczynnik blokad"
+            icon: "mdi:percent"
+            grid_options:
+              columns: 12
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Zigbee2MQTT"
+            icon: "mdi:zigbee"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.zigbee2mqtt_bridge_connection_state"
+            name: "Bridge"
+            icon: "mdi:zigbee"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.zigbee2mqtt_bridge_version"
+            name: "Wersja"
+            icon: "mdi:tag"
+            grid_options:
+              columns: 6
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Aktualizacje"
+            icon: "mdi:update"
+            heading_style: "title"
+          - type: "markdown"
+            grid_options:
+              columns: "full"
+            content: "{% set u = states.update | selectattr('state','eq','on') | list %}{% if u %}Oczekujące aktualizacje: **{{ u | count }}**\n{% for x in u %}\n- {{ x.name }}{% if x.attributes.installed_version %} ({{ x.attributes.installed_version }} → {{ x.attributes.latest_version }}){% endif %}\n{% endfor %}{% else %}Wszystko aktualne.{% endif %}"
+      - type: "grid"
+        cards:
+          - type: "heading"
+            heading: "Tablet Galaxy S22 (Gabinet)"
+            icon: "mdi:tablet-android"
+            heading_style: "title"
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "switch"
+            entity: "switch.gabinet_galaxy_s22_ekran"
+            name: "Ekran"
+            icon: "mdi:monitor"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.gabinet_galaxy_s22_bateria"
+            name: "Bateria"
+            icon: "mdi:battery"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "slider"
+            entity: "number.gabinet_galaxy_s22_jasnosc_ekranu"
+            name: "Jasność ekranu"
+            icon: "mdi:brightness-6"
+            grid_options:
+              columns: 12
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "binary_sensor.gabinet_galaxy_s22_podlaczony_do_zasilania"
+            name: "Zasilanie"
+            icon: "mdi:power-plug"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "switch"
+            entity: "switch.gabinet_gniazdko_telefon_socket"
+            name: "Gniazdko ładowania"
+            icon: "mdi:power-socket-eu"
+            grid_options:
+              columns: 6
+          - type: "custom:bubble-card"
+            card_type: "button"
+            button_type: "state"
+            entity: "sensor.gabinet_galaxy_s22_biezaca_strona"
+            name: "Bieżąca strona"
+            icon: "mdi:web"
+            grid_options:
+              columns: 12
+      - type: "grid"
+        cards:
+          - type: "custom:bubble-card"
+            card_type: "horizontal-buttons-stack"
+            auto_order: false
+            highlight_current_view: true
+            "1_name": "Dom"
+            "1_icon": "mdi:home"
+            "1_link": "/dom-v2/dom"
+            "2_name": "Pokoje"
+            "2_icon": "mdi:door-open"
+            "2_link": "/dom-v2/pokoje"
+            "3_name": "Klimat"
+            "3_icon": "mdi:thermostat"
+            "3_link": "/dom-v2/klimat"
+            "4_name": "Monitoring"
+            "4_icon": "mdi:monitor-eye"
+            "4_link": "/dom-v2/monitoring"
+            "5_name": "System"
+            "5_icon": "mdi:server"
+            "5_link": "/dom-v2/system"
